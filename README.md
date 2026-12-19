@@ -1,23 +1,26 @@
-# TP 31 - Spring Boot + RabbitMQ (+ MySQL)
+# TP31 – RabbitMQ & Microservices
 
-## 1. Lancer l'infra (RabbitMQ + MySQL + phpMyAdmin)
-    docker compose up -d
-- RabbitMQ UI : http://localhost:15672  (guest / guest)
-- phpMyAdmin  : http://localhost:8090
-(Si t'as deja RabbitMQ / MySQL en local, saute cette etape.)
+## Description
+Ce TP consiste à mettre en place une communication entre plusieurs microservices avec **Spring Boot et RabbitMQ**.
 
-## 2. Mini-projet 1 (2 terminaux)
-    cd spring-rabbitmq-consumer && mvn spring-boot:run     # port 8223
-    cd spring-rabbitmq-producer && mvn spring-boot:run     # port 8123
-Test :
-    curl -X POST http://localhost:8123/publish -H "Content-Type: application/json" -d '{"message":"je suis oussama de 2ite"}'
-Le consumer affiche CustomMessage(...) dans sa console.
+L'objectif est de tester l'envoi et la réception des messages entre les services, avec le stockage des données dans MySQL.
 
-## 3. Mini-projet 2 (2 terminaux)
-    cd microservices-messaging-consumer && mvn spring-boot:run   # port 8082
-    cd microservices-messaging-producer && mvn spring-boot:run   # port 8081
-Test :
-    curl -X POST http://localhost:8081/api/produce -H "Content-Type: application/json" -d '{"userId":"1","userName":"oussama"}'
-Verifier la table `user` dans testdb (phpMyAdmin).
+## Technologies utilisées
+- Java / Spring Boot
+- RabbitMQ
+- MySQL
+- Docker
+- Maven
 
-Pre-requis : JDK 17+, Maven. (Boot 3.3.5, donc jakarta.persistence.)
+## Fonctionnalités
+- Envoi des messages depuis le Producer.
+- Réception des messages par le Consumer.
+- Communication asynchrone avec RabbitMQ.
+- Stockage des données dans MySQL.
+- Test des API REST.
+
+## Screenshots
+
+<img width="882" height="361" alt="Capture d&#39;écran 2026-12-19 152358" src="https://github.com/user-attachments/assets/b785f52a-311e-4c17-bf35-b9b5093c26cd" />
+<img width="607" height="421" alt="Capture d&#39;écran 2026-12-19 152335" src="https://github.com/user-attachments/assets/b6ff2ef6-cb21-4e4b-95af-191e7c7e3dd1" />
+<img width="481" height="344" alt="Capture d&#39;écran 2026-12-19 152349" src="https://github.com/user-attachments/assets/4a9e7f53-0cb5-4ec9-a0c5-d2a9556c13ed" />
