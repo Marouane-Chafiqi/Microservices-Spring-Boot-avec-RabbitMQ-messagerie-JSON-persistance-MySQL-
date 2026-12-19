@@ -1,0 +1,22 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    ports:
+      - "5672:5672"     # AMQP
+      - "15672:15672"   # Interface web (guest / guest)
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: testdb
+    ports:
+      - "3306:3306"
+  phpmyadmin:
+    image: phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+    ports:
+      - "8090:80"
+    depends_on:
+      - mysql
